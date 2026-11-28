@@ -6,11 +6,13 @@ readme = "README.md"
 authors = [
     { name = "GustavoSC09", email = "gustavo.costa.191209@gmail.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "mediapipe>=1.2.3",
-    "numpy>=2.5.5",
-    "opencv-python>=5.1.0.95",
+    "comtypes>=1.5.0",
+    "mediapipe==0.10.21",
+    "numpy==1.26.4",
+    "opencv-python==4.11.0.86",
+    "pycaw>=20260927",
 ]
 
 [project.scripts]
