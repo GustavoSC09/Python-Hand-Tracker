@@ -1,15 +1,24 @@
 import cv2
 import mediapipe as mp
 import time
+from subprocess import call
+import numpy as np
+
+INDEX_FINGER_IDX = 8
+THUMB_IDX = 4
+VOLUME_UPDATE_INTERVAL = 15
 
 videoCap = cv2.VideoCapture(0)
 
 lastFrameTime = 0
-
+frame = 0
+max_diff = 0
+min_diff = 100000
 handSolution = mp.solutions.hands
 hands = handSolution.Hands()
 
 while True:
+    frame += 1
     success, img = videoCap.read()
     if success:
         imgRGB = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
@@ -24,5 +33,13 @@ while True:
                     h, w, c = img.shape
                     x, y = int(point.x * w), int(point.y * h)
                     cv2.circle(img, (x, y), 10, (255, 0, 255), cv2.FILLED)
+            if frame % VOLUME_UPDATE_INTERVAL == 0:
+                thumb_y = hand.landmark[THUMB_IDX].y
+                index_y = hand.landmark[INDEX_FINGER_IDX].y
+                distance = thumb_y * h - index_y * h
+                min_diff = np.minimum(distance + 50, min_diff)
+                max_diff = np.maximum(distance, max_diff)
+                call(["osascript -e 'set volume outputvolume {}'".format(np.clip((distance/(max_diff - min_diff) * 100), 0, 100))], shell = True)
+                frame = 0
         cv2.imshow("CamOutput", img)
         cv2.waitKey(1)
