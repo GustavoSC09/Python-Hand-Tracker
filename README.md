@@ -22,7 +22,7 @@ A Python-based hand tracking project using computer vision.
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone (https://github.com/GustavoSC09/Python-Hand-Tracker)
 cd Python-Hand-Tracker
 ```
 
